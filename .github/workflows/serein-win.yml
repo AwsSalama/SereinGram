@@ -98,9 +98,8 @@ jobs:
       # Not CONFIG: MSYS2's pacman-key reads that variable as its config file.
       BUILD_CONFIG: ${{ inputs.config || 'Debug' }}
       ASSET_ARCH: ${{ (inputs.arch || 'x64') == 'arm64' && 'arm64' || 'x86_64' }}
-      # WHY: only default-branch runs write caches, which every branch and pull request can read.
-      # A schedule event has no repository payload, but scheduled runs only start on the default branch.
-      SAVE_CACHE: ${{ github.event_name == 'schedule' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+      # Fork build: save caches from this branch so later rebuilds skip the Libraries step.
+      SAVE_CACHE: 'true'
       PREPARE_PATH: "Telegram/build/prepare/prepare.py"
 
     defaults:
@@ -164,6 +163,15 @@ jobs:
           ref: ${{ inputs.ref }}
           submodules: recursive
           path: ${{ env.TBUILD }}\${{ env.REPO_NAME }}
+
+      - name: Verify the chat text patch.
+        shell: bash
+        run: |
+          STYLE="$TBUILD/$REPO_NAME/Telegram/SourceFiles/ui/chat/chat.style"
+          grep -qF 'messageTextStyle: TextStyle(historyTextStyle) {' "$STYLE"
+          grep -qF 'font: font(16px);' "$STYLE"
+          grep -qF 'msgPadding: margins(14px, 10px, 14px, 10px);' "$STYLE"
+          echo "Verified chat.style: messageTextStyle font 16px, msgPadding 14/10px."
 
       - name: Apply the upstream dav1d MSVC fix.
         shell: bash
