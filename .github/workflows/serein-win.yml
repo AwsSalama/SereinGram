@@ -193,6 +193,48 @@ jobs:
           path.write_text(text.replace(anchor, patch, 1), encoding="utf-8")
           PY
 
+      - name: Work around the yanked serde 1.0.229 release.
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os
+          import pathlib
+
+          prepare_path = (
+              pathlib.Path(os.environ["TBUILD"])
+              / os.environ["REPO_NAME"]
+              / os.environ["PREPARE_PATH"]
+          )
+          text = prepare_path.read_text(encoding="utf-8")
+          anchor = "    git apply ../patches/wallet-engine.patch\n"
+          if text.count(anchor) != 1:
+              raise SystemExit(
+                  f"Expected one wallet-engine patch anchor, found {text.count(anchor)}"
+              )
+          extra = "    git apply ../wallet-engine-serde.patch\n"
+          prepare_path.write_text(text.replace(anchor, anchor + extra, 1), encoding="utf-8")
+
+          # wallet-engine pins serde to =1.0.229, which crates.io has yanked, so a fresh
+          # Cargo resolution refuses it. 1.0.230 is the current compatible release.
+          diff_lines = [
+              "diff --git a/Cargo.toml b/Cargo.toml",
+              "--- a/Cargo.toml",
+              "+++ b/Cargo.toml",
+              "@@ -53,7 +53,7 @@",
+              ' hmac = "=0.12.1"',
+              ' num-bigint = "=0.4.8"',
+              ' pbkdf2 = "=0.12.2"',
+              '-serde = { version = "=1.0.229", features = ["derive"] }',
+              '+serde = { version = "=1.0.230", features = ["derive"] }',
+              ' serde_json = "=1.0.151"',
+              ' sha2 = "=0.10.9"',
+              ' thiserror = "=2.0.17"',
+          ]
+          patch_path = pathlib.Path(os.environ["LibrariesPath"]) / "wallet-engine-serde.patch"
+          patch_path.write_bytes(("\n".join(diff_lines) + "\n").encode("utf-8"))
+          print(f"Added wallet-engine serde 1.0.230 patch: {patch_path}")
+          PY
+
       - name: First set up.
         shell: bash
         run: |
@@ -290,6 +332,7 @@ jobs:
           %TBUILD%\%REPO_NAME%\Telegram\build\prepare\win.bat silent
 
       - name: Save the ThirdParty cache.
+        continue-on-error: true
         if: ${{ !inputs.no_cache && env.SAVE_CACHE == 'true' && steps.cache-third-party.outputs.cache-hit != 'true' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -327,6 +370,7 @@ jobs:
 
       # Saved after the cleanup, like upstream's post-job save, to leave build trees out.
       - name: Save the libraries cache.
+        continue-on-error: true
         if: ${{ !inputs.no_cache && env.SAVE_CACHE == 'true' && steps.cache-libs.outputs.cache-hit != 'true' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -339,6 +383,7 @@ jobs:
           key: ${{ steps.cache-libs.outputs.cache-primary-key }}
 
       - name: Save the Qt cache.
+        continue-on-error: true
         if: ${{ !inputs.no_cache && env.SAVE_CACHE == 'true' && steps.cache-qt.outputs.cache-hit != 'true' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
