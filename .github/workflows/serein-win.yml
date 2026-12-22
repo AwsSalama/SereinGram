@@ -231,6 +231,7 @@ jobs:
               ' thiserror = "=2.0.17"',
           ]
           patch_path = pathlib.Path(os.environ["LibrariesPath"]) / "wallet-engine-serde.patch"
+          patch_path.parent.mkdir(parents=True, exist_ok=True)
           patch_path.write_bytes(("\n".join(diff_lines) + "\n").encode("utf-8"))
           print(f"Added wallet-engine serde 1.0.230 patch: {patch_path}")
           PY
