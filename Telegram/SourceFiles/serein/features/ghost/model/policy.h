@@ -12,6 +12,12 @@ enum class Activity {
 	ViewIncrement,
 };
 
+enum class Interaction {
+	Send,
+	Reaction,
+	Poll,
+};
+
 struct Policy {
 	bool enabled = false;
 	bool hideReadReceipts = true;
@@ -19,7 +25,10 @@ struct Policy {
 	bool hideOnline = true;
 	bool hideTyping = true;
 	bool hideViewIncrements = false;
-	bool markReadAfterSending = false;
+	bool readOnInteract = true;
+	bool markReadAfterSending = true;
+	bool readOnInteractReaction = true;
+	bool readOnInteractPoll = true;
 	bool useScheduledMessages = false;
 	bool sendSilently = false;
 };
@@ -29,6 +38,9 @@ struct Policy {
 [[nodiscard]] bool SetEnabled(Options &account, Options &device, bool enabled);
 [[nodiscard]] bool Allows(const Policy &policy, Activity activity);
 [[nodiscard]] bool OfflineAfterSending(const Policy &policy);
+[[nodiscard]] bool ReadOnInteract(
+	const Policy &policy,
+	Interaction interaction);
 [[nodiscard]] bool MarkReadAfterSending(const Policy &policy);
 [[nodiscard]] bool ScheduleOutgoing(const Policy &policy);
 [[nodiscard]] bool SendSilently(const Policy &policy);

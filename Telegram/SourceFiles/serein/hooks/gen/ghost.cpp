@@ -62,12 +62,36 @@ rpl::producer<bool> GhostHideViewIncrementsValue(gsl::not_null<Main::Session*> s
 	return ForAccount(session).Value(Serein::Ghost::kGhostHideViewIncrements);
 }
 
+bool GhostReadOnInteract(gsl::not_null<Main::Session*> session) {
+	return ForAccount(session).Get(Serein::Ghost::kGhostReadOnInteract);
+}
+
+rpl::producer<bool> GhostReadOnInteractValue(gsl::not_null<Main::Session*> session) {
+	return ForAccount(session).Value(Serein::Ghost::kGhostReadOnInteract);
+}
+
 bool GhostMarkReadAfterSending(gsl::not_null<Main::Session*> session) {
 	return ForAccount(session).Get(Serein::Ghost::kGhostMarkReadAfterSending);
 }
 
 rpl::producer<bool> GhostMarkReadAfterSendingValue(gsl::not_null<Main::Session*> session) {
 	return ForAccount(session).Value(Serein::Ghost::kGhostMarkReadAfterSending);
+}
+
+bool GhostReadOnInteractReaction(gsl::not_null<Main::Session*> session) {
+	return ForAccount(session).Get(Serein::Ghost::kGhostReadOnInteractReaction);
+}
+
+rpl::producer<bool> GhostReadOnInteractReactionValue(gsl::not_null<Main::Session*> session) {
+	return ForAccount(session).Value(Serein::Ghost::kGhostReadOnInteractReaction);
+}
+
+bool GhostReadOnInteractPoll(gsl::not_null<Main::Session*> session) {
+	return ForAccount(session).Get(Serein::Ghost::kGhostReadOnInteractPoll);
+}
+
+rpl::producer<bool> GhostReadOnInteractPollValue(gsl::not_null<Main::Session*> session) {
+	return ForAccount(session).Value(Serein::Ghost::kGhostReadOnInteractPoll);
 }
 
 bool GhostExplicitReadReceipts(gsl::not_null<Main::Session*> session) {

@@ -17,6 +17,7 @@
 #include "serein/menu/repeat.h"
 #include "serein/messages/markdown_menu.h"
 #include "serein/messages/reading_menu.h"
+#include "serein/messages/user_messages_menu.h"
 #include "serein/snapshot/snapshot.h"
 
 namespace Serein::App {
@@ -66,6 +67,7 @@ void RegisterMessageMenu() {
 	AddItemAction(Menu::InsertMediaInfoAction);
 	AddItemAction(Media::InsertClearCacheAction);
 	AddItemAction(Messages::InsertReadingAction);
+	AddItemAction(Messages::InsertUserMessagesAction);
 	AddItemAction(Filters::InsertAuthorAction);
 	AddItemAction(HistoryFeature::InsertEditHistoryAction);
 	AddItemAction(HistoryFeature::InsertDeletedMessagesAction);

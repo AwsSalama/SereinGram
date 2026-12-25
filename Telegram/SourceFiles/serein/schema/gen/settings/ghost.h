@@ -56,12 +56,33 @@ inline constexpr auto kGhostHideViewIncrements = Option<bool>{
 	Category::Privacy,
 	"lng_serein_ghost_hide_view_increments",
 	0 };
+inline constexpr auto kGhostReadOnInteract = Option<bool>{
+	"serein.ghostReadOnInteract",
+	Scope::Account,
+	true,
+	Category::Privacy,
+	"lng_serein_read_on_interact",
+	0 };
 inline constexpr auto kGhostMarkReadAfterSending = Option<bool>{
 	"serein.ghostMarkReadAfterSending",
 	Scope::Account,
-	false,
+	true,
 	Category::Privacy,
-	"lng_serein_ghost_mark_read_after_sending",
+	"lng_serein_read_on_interact_send",
+	0 };
+inline constexpr auto kGhostReadOnInteractReaction = Option<bool>{
+	"serein.ghostReadOnInteractReaction",
+	Scope::Account,
+	true,
+	Category::Privacy,
+	"lng_serein_read_on_interact_reaction",
+	0 };
+inline constexpr auto kGhostReadOnInteractPoll = Option<bool>{
+	"serein.ghostReadOnInteractPoll",
+	Scope::Account,
+	true,
+	Category::Privacy,
+	"lng_serein_read_on_interact_poll",
 	0 };
 inline constexpr auto kGhostExplicitReadReceipts = Option<bool>{
 	"serein.ghostExplicitReadReceipts",
@@ -101,7 +122,10 @@ inline void RegisterOptions(Registry &registry) {
 	Expects(registry.Add(kGhostHideOnline));
 	Expects(registry.Add(kGhostHideTyping));
 	Expects(registry.Add(kGhostHideViewIncrements));
+	Expects(registry.Add(kGhostReadOnInteract));
 	Expects(registry.Add(kGhostMarkReadAfterSending));
+	Expects(registry.Add(kGhostReadOnInteractReaction));
+	Expects(registry.Add(kGhostReadOnInteractPoll));
 	Expects(registry.Add(kGhostExplicitReadReceipts));
 	Expects(registry.Add(kReadReceiptExceptions));
 	Expects(registry.Add(kGhostSendSilently));

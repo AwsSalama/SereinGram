@@ -25,8 +25,14 @@ namespace Serein::Hooks::Ghost {
 [[nodiscard]] rpl::producer<bool> GhostHideTypingValue(gsl::not_null<Main::Session*> session);
 [[nodiscard]] bool GhostHideViewIncrements(gsl::not_null<Main::Session*> session);
 [[nodiscard]] rpl::producer<bool> GhostHideViewIncrementsValue(gsl::not_null<Main::Session*> session);
+[[nodiscard]] bool GhostReadOnInteract(gsl::not_null<Main::Session*> session);
+[[nodiscard]] rpl::producer<bool> GhostReadOnInteractValue(gsl::not_null<Main::Session*> session);
 [[nodiscard]] bool GhostMarkReadAfterSending(gsl::not_null<Main::Session*> session);
 [[nodiscard]] rpl::producer<bool> GhostMarkReadAfterSendingValue(gsl::not_null<Main::Session*> session);
+[[nodiscard]] bool GhostReadOnInteractReaction(gsl::not_null<Main::Session*> session);
+[[nodiscard]] rpl::producer<bool> GhostReadOnInteractReactionValue(gsl::not_null<Main::Session*> session);
+[[nodiscard]] bool GhostReadOnInteractPoll(gsl::not_null<Main::Session*> session);
+[[nodiscard]] rpl::producer<bool> GhostReadOnInteractPollValue(gsl::not_null<Main::Session*> session);
 [[nodiscard]] bool GhostExplicitReadReceipts(gsl::not_null<Main::Session*> session);
 [[nodiscard]] rpl::producer<bool> GhostExplicitReadReceiptsValue(gsl::not_null<Main::Session*> session);
 [[nodiscard]] QString ReadReceiptExceptions(gsl::not_null<Main::Session*> session);

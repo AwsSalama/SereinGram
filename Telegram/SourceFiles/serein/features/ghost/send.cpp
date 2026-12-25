@@ -13,15 +13,27 @@ namespace {
 
 constexpr auto kOfflineAfterSendingDelay = crl::time(1000);
 
+void ReadAfterInteraction(
+		gsl::not_null<History*> history,
+		Ghost::Interaction interaction) {
+	if (AllowReadReceiptIn(history)) {
+		return;
+	}
+	const auto session = &history->session();
+	const auto policy = Ghost::Read(ForAccount(session), ForDevice());
+	if (!Ghost::ReadOnInteract(policy, interaction)) {
+		return;
+	}
+	const auto forced = ForcedReadReceipt();
+	session->data().histories().readInbox(history);
+}
+
 } // namespace
 
 void OnSendingMessage(gsl::not_null<History*> history) {
+	ReadAfterInteraction(history, Ghost::Interaction::Send);
 	const auto session = &history->session();
 	const auto policy = Ghost::Read(ForAccount(session), ForDevice());
-	if (Ghost::MarkReadAfterSending(policy)) {
-		const auto forced = ForcedReadReceipt();
-		session->data().histories().readInbox(history);
-	}
 	if (Ghost::OfflineAfterSending(policy)) {
 		base::call_delayed(kOfflineAfterSendingDelay, session, [=] {
 			session->api().request(MTPaccount_UpdateStatus(
@@ -29,6 +41,14 @@ void OnSendingMessage(gsl::not_null<History*> history) {
 			)).send();
 		});
 	}
+}
+
+void OnReaction(gsl::not_null<History*> history) {
+	ReadAfterInteraction(history, Ghost::Interaction::Reaction);
+}
+
+void OnPollVote(gsl::not_null<History*> history) {
+	ReadAfterInteraction(history, Ghost::Interaction::Poll);
 }
 
 } // namespace Serein::Hooks

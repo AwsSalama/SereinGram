@@ -192,6 +192,8 @@ set(serein_sources
     serein/messages/chinese.cpp
     serein/messages/reading.cpp
     serein/messages/reading_menu.cpp
+    serein/messages/user_messages_menu.cpp
+    serein/messages/delete_own.cpp
     serein/messages/chinese_warmup.cpp
     serein/tests/menu_scenario.cpp
     serein/filters/model.cpp
