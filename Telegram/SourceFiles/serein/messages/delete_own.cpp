@@ -8,6 +8,7 @@
 #include "data/data_peer.h"
 #include "data/data_search_controller.h"
 #include "data/data_session.h"
+#include "data/data_user.h"
 #include "history/history.h"
 #include "history/history_item.h"
 #include "lang/lang_keys.h"
