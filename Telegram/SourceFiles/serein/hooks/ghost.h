@@ -53,6 +53,8 @@ private:
 };
 
 void OnSendingMessage(gsl::not_null<::History*> history);
+void OnReaction(gsl::not_null<::History*> history);
+void OnPollVote(gsl::not_null<::History*> history);
 
 [[nodiscard]] bool ReadInboxLocally(
 	gsl::not_null<::History*> history,

@@ -803,6 +803,7 @@
 "lng_serein_quick_clear_cache" = "清除媒体缓存";
 "lng_serein_quick_clear_cache_confirm" = "要移除此对话中当前已加载消息里的图片、视频、文件与语音消息的缓存吗？未加载的较早消息、贴纸以及你保存的文件都会保留。移除后再次打开时会重新下载。";
 "lng_serein_quick_clear_cache_done" = "已移除的缓存文件：{amount}。";
+"lng_serein_user_messages" = "用户的消息";
 "lng_serein_delete_mine" = "删除我的消息";
 "lng_serein_delete_mine_sure" = "要为所有人删除你在“{chat}”中所选的消息吗？此操作无法撤销。";
 "lng_serein_delete_mine_done" = "已删除消息：{amount}";
@@ -826,6 +827,8 @@
 "lng_serein_delete_mine_progress" = "已删除 {done} / {total}。";
 "lng_serein_delete_mine_stop" = "停止";
 "lng_serein_delete_mine_stopped" = "已停止。已删除消息：{amount}";
+"lng_serein_delete_own_messages" = "删除自己的消息";
+"lng_serein_delete_own_confirmation" = "你确定要删除你在此群组中的所有消息吗？";
 "lng_serein_delete_mine_failed" = "因出错而停止（{error}）。已删除消息：{amount}";
 "lng_serein_unblock_all" = "解除屏蔽所有用户";
 "lng_serein_qr_scan" = "扫描二维码";
@@ -942,7 +945,10 @@
 "lng_serein_ghost_hide_online" = "不发送在线状态";
 "lng_serein_ghost_hide_typing" = "不发送输入状态";
 "lng_serein_ghost_hide_view_increments" = "不增加频道浏览数";
-"lng_serein_ghost_mark_read_after_sending" = "发送消息后把对话标记为已读";
+"lng_serein_read_on_interact" = "互动时标记已读";
+"lng_serein_read_on_interact_send" = "发送消息";
+"lng_serein_read_on_interact_reaction" = "回应";
+"lng_serein_read_on_interact_poll" = "投票";
 "lng_serein_ghost_explicit_read_receipts" = "手动标记已读时发送已读回执";
 "lng_serein_ghost_send_silently" = "静音发送消息";
 "lng_serein_ghost_use_scheduled_messages" = "通过定时消息发送";
@@ -1246,7 +1252,10 @@
 "lng_serein_ghost_hide_online_about" = "使用应用时别人看到你处于离线状态；发送消息后也会立即把你的状态改回离线。";
 "lng_serein_ghost_hide_typing_about" = "别人看不到你正在输入、录制语音或视频、上传文件或选择贴纸。";
 "lng_serein_ghost_hide_view_increments_about" = "你阅读的频道消息不会增加浏览数，但你仍能看到当前的浏览数。";
-"lng_serein_ghost_mark_read_after_sending_about" = "幽灵模式开启时，在对话中发送消息会将其标记为已读并发送已读回执，即使已读回执已被隐藏。";
+"lng_serein_read_on_interact_about" = "幽灵模式隐藏已读回执时，下面选择的操作会把对话标记为已读并发送已读回执。";
+"lng_serein_read_on_interact_send_about" = "在对话中发送消息时，将对话标记为已读并发送已读回执。";
+"lng_serein_read_on_interact_reaction_about" = "回应对话中的消息时，将对话标记为已读并发送已读回执。";
+"lng_serein_read_on_interact_poll_about" = "在对话中的投票里投票时，将对话标记为已读并发送已读回执。";
 "lng_serein_ghost_explicit_read_receipts_about" = "使用“标记为已读”标记对话或文件夹时，即使幽灵模式隐藏了已读回执，也会发送已读回执。";
 "lng_serein_ghost_send_silently_about" = "幽灵模式开启时，你的消息会静音发送，对方收到的通知没有声音。";
 "lng_serein_ghost_use_scheduled_messages_about" = "幽灵模式开启时，消息会定时在约 12 秒后发出，而不是立即发送。收藏夹不受影响。";

@@ -26,6 +26,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "history/history_item.h"
 #include "lang/lang_keys.h"
 #include "main/main_session.h"
+#include "serein/hooks/ghost.h"
 #include "serein/hooks/history.h"
 #include "ui/toast/toast.h"
 #include "window/window_session_controller.h"
@@ -345,6 +346,9 @@ void Polls::sendVotes(
 			}
 		}
 		_session->updates().applyUpdates(result);
+		if (const auto updated = _session->data().message(itemId)) {
+			Serein::Hooks::OnPollVote(updated->history());
+		}
 	}).fail([=](const MTP::Error &error) {
 		_pollVotesRequestIds.erase(itemId);
 		hideSending();

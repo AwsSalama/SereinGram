@@ -807,6 +807,7 @@ Telegram/cmake/td_lang.cmake. Every key uses the lng_serein_ prefix.
 "lng_serein_quick_clear_cache" = "Clear cached media";
 "lng_serein_quick_clear_cache_confirm" = "Remove the cached copies of photos, videos, files and voice messages among the messages currently loaded in this chat? Older messages that are not loaded, stickers and files you saved are kept. Removed media downloads again when you open it.";
 "lng_serein_quick_clear_cache_done" = "Cached files removed: {amount}.";
+"lng_serein_user_messages" = "User messages";
 "lng_serein_delete_mine" = "Delete my messages";
 "lng_serein_delete_mine_sure" = "Delete the chosen messages of yours in {chat} for everyone? This cannot be undone.";
 "lng_serein_delete_mine_done" = "Messages deleted: {amount}";
@@ -831,6 +832,8 @@ Telegram/cmake/td_lang.cmake. Every key uses the lng_serein_ prefix.
 "lng_serein_delete_mine_stop" = "Stop";
 "lng_serein_delete_mine_stopped" = "Stopped. Messages deleted: {amount}";
 "lng_serein_delete_mine_failed" = "Stopped because of an error ({error}). Messages deleted: {amount}";
+"lng_serein_delete_own_messages" = "Delete own messages";
+"lng_serein_delete_own_confirmation" = "Are you sure you want to delete all your messages from this group?";
 "lng_serein_unblock_all" = "Unblock all users";
 "lng_serein_qr_scan" = "Scan a QR code";
 "lng_serein_qr_scan_about" = "Reads QR codes from the screen, the clipboard or an image file. A Telegram login code signs the device showing it in to this account after you confirm; other codes are shown as text, and links open after a confirmation.";
@@ -946,7 +949,10 @@ Telegram/cmake/td_lang.cmake. Every key uses the lng_serein_ prefix.
 "lng_serein_ghost_hide_online" = "Don't send online status";
 "lng_serein_ghost_hide_typing" = "Don't send typing status";
 "lng_serein_ghost_hide_view_increments" = "Don't increase channel view counts";
-"lng_serein_ghost_mark_read_after_sending" = "Mark the chat read after sending";
+"lng_serein_read_on_interact" = "Read on interact";
+"lng_serein_read_on_interact_send" = "Send";
+"lng_serein_read_on_interact_reaction" = "Reaction";
+"lng_serein_read_on_interact_poll" = "Poll";
 "lng_serein_ghost_explicit_read_receipts" = "Send read receipts when marking chats as read";
 "lng_serein_ghost_send_silently" = "Send messages silently";
 "lng_serein_ghost_use_scheduled_messages" = "Send through scheduled messages";
@@ -1250,7 +1256,10 @@ Telegram/cmake/td_lang.cmake. Every key uses the lng_serein_ prefix.
 "lng_serein_ghost_hide_online_about" = "Others see you as offline while you use the app, and your status is set back to offline right after you send a message.";
 "lng_serein_ghost_hide_typing_about" = "Others do not see when you are typing, recording voice or video, uploading files or choosing a sticker.";
 "lng_serein_ghost_hide_view_increments_about" = "Channel posts you read do not add to their view counters, but you still see the current counts.";
-"lng_serein_ghost_mark_read_after_sending_about" = "While ghost mode is on, sending a message in a chat marks it read and sends the read receipt, even if receipts are hidden.";
+"lng_serein_read_on_interact_about" = "While ghost mode hides read receipts, the actions chosen below mark the chat read and send the read receipt.";
+"lng_serein_read_on_interact_send_about" = "Sending a message in a chat marks it read and sends the read receipt.";
+"lng_serein_read_on_interact_reaction_about" = "Reacting to a message in a chat marks it read and sends the read receipt.";
+"lng_serein_read_on_interact_poll_about" = "Voting in a poll in a chat marks it read and sends the read receipt.";
 "lng_serein_ghost_explicit_read_receipts_about" = "Using “Mark as read” on a chat or folder sends read receipts, even while ghost mode hides them.";
 "lng_serein_ghost_send_silently_about" = "While ghost mode is on, your messages are sent without sound, so recipients get a silent notification.";
 "lng_serein_ghost_use_scheduled_messages_about" = "While ghost mode is on, messages are scheduled for about 12 seconds later instead of being sent at once. Saved Messages are not affected.";

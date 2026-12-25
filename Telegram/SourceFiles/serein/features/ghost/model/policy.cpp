@@ -10,7 +10,10 @@ Policy Read(Options &account, Options &device) {
 		.hideOnline = account.Get(kGhostHideOnline),
 		.hideTyping = account.Get(kGhostHideTyping),
 		.hideViewIncrements = account.Get(kGhostHideViewIncrements),
+		.readOnInteract = account.Get(kGhostReadOnInteract),
 		.markReadAfterSending = account.Get(kGhostMarkReadAfterSending),
+		.readOnInteractReaction = account.Get(kGhostReadOnInteractReaction),
+		.readOnInteractPoll = account.Get(kGhostReadOnInteractPoll),
 		.useScheduledMessages = account.Get(kGhostUseScheduledMessages),
 		.sendSilently = account.Get(kGhostSendSilently),
 	};
@@ -46,8 +49,22 @@ bool OfflineAfterSending(const Policy &policy) {
 	return policy.enabled && policy.hideOnline;
 }
 
+bool ReadOnInteract(const Policy &policy, Interaction interaction) {
+	if (!policy.enabled
+		|| !policy.hideReadReceipts
+		|| !policy.readOnInteract) {
+		return false;
+	}
+	switch (interaction) {
+	case Interaction::Send: return policy.markReadAfterSending;
+	case Interaction::Reaction: return policy.readOnInteractReaction;
+	case Interaction::Poll: return policy.readOnInteractPoll;
+	}
+	return false;
+}
+
 bool MarkReadAfterSending(const Policy &policy) {
-	return policy.enabled && policy.markReadAfterSending;
+	return ReadOnInteract(policy, Interaction::Send);
 }
 
 bool ScheduleOutgoing(const Policy &policy) {

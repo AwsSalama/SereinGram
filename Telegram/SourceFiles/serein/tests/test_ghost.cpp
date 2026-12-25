@@ -41,7 +41,10 @@ TEST_CASE("Ghost") {
 	}
 	Require(!OfflineAfterSending(policy)
 		&& !ScheduleOutgoing(policy)
-		&& !SendSilently(policy),
+		&& !SendSilently(policy)
+		&& !ReadOnInteract(policy, Interaction::Send)
+		&& !ReadOnInteract(policy, Interaction::Reaction)
+		&& !ReadOnInteract(policy, Interaction::Poll),
 		"no ghost side effects by default");
 
 	Require(account.Set(kGhostMode, true), "ghost mode turns on");
@@ -54,6 +57,34 @@ TEST_CASE("Ghost") {
 	Require(Allows(policy, Activity::ViewIncrement),
 		"view counters still increase unless asked");
 	Require(OfflineAfterSending(policy), "ghost mode goes offline after sending");
+	Require(ReadOnInteract(policy, Interaction::Send)
+		&& ReadOnInteract(policy, Interaction::Reaction)
+		&& ReadOnInteract(policy, Interaction::Poll)
+		&& MarkReadAfterSending(policy),
+		"read on interact is on for every action by default");
+	Require(account.Set(kGhostHideReadReceipts, false)
+		&& !ReadOnInteract(Read(account, device), Interaction::Send)
+		&& !ReadOnInteract(Read(account, device), Interaction::Reaction)
+		&& !ReadOnInteract(Read(account, device), Interaction::Poll),
+		"read on interact is inert when read receipts are visible");
+	Require(account.Set(kGhostHideReadReceipts, true)
+		&& account.Set(kGhostReadOnInteract, false)
+		&& !ReadOnInteract(Read(account, device), Interaction::Send)
+		&& !ReadOnInteract(Read(account, device), Interaction::Reaction)
+		&& !ReadOnInteract(Read(account, device), Interaction::Poll),
+		"read on interact master switch disables every action");
+	Require(account.Set(kGhostReadOnInteract, true)
+		&& account.Set(kGhostReadOnInteractReaction, false)
+		&& account.Set(kGhostReadOnInteractPoll, false),
+		"read on interact actions change");
+	policy = Read(account, device);
+	Require(ReadOnInteract(policy, Interaction::Send)
+		&& !ReadOnInteract(policy, Interaction::Reaction)
+		&& !ReadOnInteract(policy, Interaction::Poll),
+		"actions can be disabled separately");
+	Require(account.Set(kGhostMarkReadAfterSending, false)
+		&& !MarkReadAfterSending(Read(account, device)),
+		"sending can stop marking read separately");
 
 	Require(account.Set(kGhostHideTyping, false)
 		&& account.Set(kGhostHideViewIncrements, true)

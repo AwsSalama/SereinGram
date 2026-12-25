@@ -22,6 +22,7 @@
 #include "serein/schema/gen/settings/ghost.h"
 #include "serein/schema/gen/settings/media.h"
 #include "serein/media/bulk_download.h"
+#include "serein/messages/delete_own.h"
 #include "serein/privacy/alias_row.h"
 #include "serein/privacy/options.h"
 #include "serein/privacy/hidden.h"
@@ -181,6 +182,19 @@ void FillHistoryMenu(
 				Purge::ShowDeleteMine(controller, peer);
 			},
 			.icon = &st::menuIconDeleteAttention,
+			.isAttention = true,
+		});
+	}
+	if (!topic
+		&& Messages::CanDeleteOwn(peer)
+		&& !(ForDevice().Get(Chats::kManagementShortcuts)
+			&& Purge::CanDeleteMine(peer))) {
+		addAction({
+			.text = tr::lng_serein_delete_own_messages(tr::now),
+			.handler = [=] {
+				Messages::ShowDeleteOwn(controller, peer);
+			},
+			.icon = &st::menuIconTTL,
 			.isAttention = true,
 		});
 	}

@@ -89,7 +89,7 @@ message GhostSettings {
     ]
     icon: "menuIconRepeat"
   }];
-  optional bool ghost_mark_read_after_sending = 7 [(serein.options.v1.field) = {
+  optional bool ghost_read_on_interact = 13 [(serein.options.v1.field) = {
     section: {
       title: "lng_serein_section_ghost_behavior"
       id: "behavior"
@@ -99,12 +99,48 @@ message GhostSettings {
         "scheduled"
       ]
     }
+    title: "lng_serein_read_on_interact"
+    about: "lng_serein_read_on_interact_about"
+    default_bool: true
+    keywords: [
+      "ghost",
+      "read",
+      "interact"
+    ]
+    icon: "menuIconMarkRead"
+  }];
+  optional bool ghost_mark_read_after_sending = 7 [(serein.options.v1.field) = {
+    title: "lng_serein_read_on_interact_send"
+    about: "lng_serein_read_on_interact_send_about"
+    default_bool: true
     keywords: [
       "ghost",
       "read",
       "send"
     ]
     icon: "menuIconSend"
+  }];
+  optional bool ghost_read_on_interact_reaction = 14 [(serein.options.v1.field) = {
+    title: "lng_serein_read_on_interact_reaction"
+    about: "lng_serein_read_on_interact_reaction_about"
+    default_bool: true
+    keywords: [
+      "ghost",
+      "read",
+      "reaction"
+    ]
+    icon: "menuIconReactions"
+  }];
+  optional bool ghost_read_on_interact_poll = 15 [(serein.options.v1.field) = {
+    title: "lng_serein_read_on_interact_poll"
+    about: "lng_serein_read_on_interact_poll_about"
+    default_bool: true
+    keywords: [
+      "ghost",
+      "read",
+      "poll"
+    ]
+    icon: "menuIconCreatePoll"
   }];
   optional bool ghost_explicit_read_receipts = 9 [(serein.options.v1.field) = {
     keywords: [

@@ -36,6 +36,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "main/main_session.h"
 #include "main/main_session_settings.h"
 #include "mtproto/mtproto_config.h"
+#include "serein/hooks/ghost.h"
 #include "storage/localimageloader.h"
 #include "ui/image/image_location_factory.h"
 #include "ui/animated_icon.h"
@@ -1504,6 +1505,9 @@ void Reactions::send(not_null<HistoryItem*> item, bool addToRecent) {
 	)).done([=](const MTPUpdates &result) {
 		_sentRequests.remove(id);
 		_owner->session().api().applyUpdates(result);
+		if (const auto updated = _owner->message(id)) {
+			Serein::Hooks::OnReaction(updated->history());
+		}
 	}).fail([=](const MTP::Error &error) {
 		_sentRequests.remove(id);
 	}).send();
@@ -1901,6 +1905,9 @@ void Reactions::sendPaidFinish(
 		PaidReactionSend send,
 		bool success) {
 	item->finishPaidReactionSending(send, success);
+	if (success) {
+		Serein::Hooks::OnReaction(item->history());
+	}
 	sendPaid();
 }
 

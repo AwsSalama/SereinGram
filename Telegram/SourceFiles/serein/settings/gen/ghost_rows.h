@@ -12,7 +12,7 @@
 
 namespace Serein::Ghost {
 
-inline const auto kToggleRows = std::array<ToggleRow, 11>{ {
+inline const auto kToggleRows = std::array<ToggleRow, 14>{ {
 	{
 		.option = &kGhostMode,
 		.title = tr::lng_serein_ghost_mode,
@@ -77,13 +77,40 @@ inline const auto kToggleRows = std::array<ToggleRow, 11>{ {
 		.about = tr::lng_serein_ghost_hide_view_increments_about,
 	},
 	{
+		.option = &kGhostReadOnInteract,
+		.title = tr::lng_serein_read_on_interact,
+		.id = u"serein/ghost/ghost-read-on-interact"_q,
+		.keywords = { u"ghost"_q, u"read"_q, u"interact"_q },
+		.icon = &st::menuIconMarkRead,
+		.tile = &st::settingsIconBg6,
+		.about = tr::lng_serein_read_on_interact_about,
+	},
+	{
 		.option = &kGhostMarkReadAfterSending,
-		.title = tr::lng_serein_ghost_mark_read_after_sending,
+		.title = tr::lng_serein_read_on_interact_send,
 		.id = u"serein/ghost/ghost-mark-read-after-sending"_q,
 		.keywords = { u"ghost"_q, u"read"_q, u"send"_q },
 		.icon = &st::menuIconSend,
 		.tile = &st::settingsIconBg6,
-		.about = tr::lng_serein_ghost_mark_read_after_sending_about,
+		.about = tr::lng_serein_read_on_interact_send_about,
+	},
+	{
+		.option = &kGhostReadOnInteractReaction,
+		.title = tr::lng_serein_read_on_interact_reaction,
+		.id = u"serein/ghost/ghost-read-on-interact-reaction"_q,
+		.keywords = { u"ghost"_q, u"read"_q, u"reaction"_q },
+		.icon = &st::menuIconReactions,
+		.tile = &st::settingsIconBg6,
+		.about = tr::lng_serein_read_on_interact_reaction_about,
+	},
+	{
+		.option = &kGhostReadOnInteractPoll,
+		.title = tr::lng_serein_read_on_interact_poll,
+		.id = u"serein/ghost/ghost-read-on-interact-poll"_q,
+		.keywords = { u"ghost"_q, u"read"_q, u"poll"_q },
+		.icon = &st::menuIconCreatePoll,
+		.tile = &st::settingsIconBg6,
+		.about = tr::lng_serein_read_on_interact_poll_about,
 	},
 	{
 		.option = &kGhostExplicitReadReceipts,
@@ -142,9 +169,12 @@ inline void AddLayout(
 	});
 	AddToggle(builder, kToggleRows[7]);
 	AddToggle(builder, kToggleRows[8]);
-	custom.readReceiptExceptions();
 	AddToggle(builder, kToggleRows[9]);
 	AddToggle(builder, kToggleRows[10]);
+	AddToggle(builder, kToggleRows[11]);
+	custom.readReceiptExceptions();
+	AddToggle(builder, kToggleRows[12]);
+	AddToggle(builder, kToggleRows[13]);
 	EndSection(builder, tr::lng_serein_ghost_note);
 }
 
