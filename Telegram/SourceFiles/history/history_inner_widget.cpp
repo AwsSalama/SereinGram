@@ -3205,9 +3205,7 @@ void HistoryInner::showContextMenu(QContextMenuEvent *e, bool showFromTouch) {
 				showContextInFolder(document);
 			}, &st::menuIconShowInFolder);
 		}
-		if (item
-			&& !hasCopyMediaRestriction(item)
-			&& !HistoryView::ItemHasTtl(item)) {
+		if (item && !hasCopyMediaRestriction(item)) {
 			HistoryView::AddSaveSoundForNotifications(
 				_menu,
 				item,

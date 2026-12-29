@@ -281,6 +281,12 @@ public:
 	void setWebLocation(const WebFileLocation &location);
 	[[nodiscard]] bool hasRemoteLocation() const;
 	[[nodiscard]] bool hasWebLocation() const;
+	[[nodiscard]] const WebFileLocation &webLocation() const {
+		return _urlLocation;
+	}
+	[[nodiscard]] const QString &url() const {
+		return _url;
+	}
 	[[nodiscard]] bool isNull() const;
 	[[nodiscard]] MTPInputDocument mtpInput() const;
 	[[nodiscard]] QByteArray fileReference() const;
@@ -293,6 +299,9 @@ public:
 	void collectLocalData(not_null<DocumentData*> local);
 
 	[[nodiscard]] QString filename() const;
+	[[nodiscard]] int32 getDC() const {
+		return _dc;
+	}
 	[[nodiscard]] Core::NameType nameType() const;
 	[[nodiscard]] QString mimeString() const;
 	[[nodiscard]] bool hasMimeType(const QString &mime) const;

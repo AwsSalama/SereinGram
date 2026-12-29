@@ -31,8 +31,7 @@ constexpr auto kScheduledToastDuration = 4 * crl::time(1000);
 [[nodiscard]] bool Available(not_null<HistoryItem*> item) {
 	return item->isRegular()
 		&& !item->isService()
-		&& !item->forbidsForward()
-		&& item->history()->peer->allowsForwarding();
+		&& item->allowsForward();
 }
 
 void ShowScheduled(const std::shared_ptr<ChatHelpers::Show> &show) {

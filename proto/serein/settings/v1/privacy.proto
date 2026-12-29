@@ -165,7 +165,6 @@ message PrivacySettings {
     ]
     icon: "menuIconCreateTodoList"
   }];
-  // Forwarding stays blocked because Telegram rejects it server-side.
   optional bool save_protected_content = 8 [(serein.options.v1.field) = {
     keywords: [
       "protected",

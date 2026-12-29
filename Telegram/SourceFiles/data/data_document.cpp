@@ -42,6 +42,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "test/test_transfer.h"
 #include "ui/boxes/confirm_box.h"
 #include "window/window_session_controller.h"
+#include "serein/hooks/gen/history.h"
 
 #include <QtCore/QBuffer>
 #include <QtCore/QMimeType>
@@ -1102,7 +1103,9 @@ void DocumentData::setForbidsFileSave() {
 }
 
 bool DocumentData::forbidsFileSave() const {
-	return (_flags & Flag::FileSaveForbidden);
+	return (_flags & Flag::FileSaveForbidden)
+		&& !Serein::Hooks::HistorySettings::HistoryKeepExpiredMedia(
+			&session());
 }
 
 QString DocumentData::loadingFilePath() const {

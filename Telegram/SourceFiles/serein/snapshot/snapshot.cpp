@@ -68,7 +68,7 @@ private:
 };
 
 bool CanCapture(not_null<HistoryItem*> item) {
-	return item->allowsForward() && !item->isTtlCoveredMedia()
+	return item->allowsForward()
 		&& !item->isEphemeral() && !item->isMediaSensitive();
 }
 

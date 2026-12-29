@@ -6,6 +6,7 @@ For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 #include "history/view/history_view_context_menu.h"
+#include "serein/hooks/history.h"
 #include "serein/hooks/links/clipboard.h"
 #include "serein/hooks/menu/actions.h"
 #include "serein/hooks/menu/selection.h"
@@ -2467,7 +2468,7 @@ void AddSaveSoundForNotifications(
 		not_null<HistoryItem*> item,
 		not_null<DocumentData*> document,
 		not_null<Window::SessionController*> controller) {
-	if (ItemHasTtl(item)) {
+	if (ItemHasTtl(item) && !Serein::Hooks::KeepExpiredMedia(item)) {
 		return;
 	}
 	const auto &ringtones = document->session().api().ringtones();
@@ -3005,8 +3006,7 @@ void AddSelectRestrictionAction(
 		not_null<HistoryItem*> item,
 		bool addIcon) {
 	const auto peer = item->history()->peer;
-	if ((peer->allowsForwarding() && !item->forbidsForward())
-		|| item->isSponsored()) {
+	if (item->allowsForward() || item->isSponsored()) {
 		return;
 	}
 	if (addIcon && !menu->empty()) {

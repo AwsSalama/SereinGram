@@ -99,6 +99,10 @@ TextWithEntities PrepareText(const TextWithEntities &text, bool editing) {
 	return result;
 }
 
+TextWithEntities PrepareForwardText(const TextWithEntities &text) {
+	return PrepareText(text, false);
+}
+
 QStringList QuickReplies() {
 	const auto raw = ForDevice().Get(kQuickReplies);
 	const auto document = QJsonDocument::fromJson(raw);

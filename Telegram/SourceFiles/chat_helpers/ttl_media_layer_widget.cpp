@@ -11,6 +11,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "core/application.h"
 #include "core/core_screenshot_protection.h"
 #include "data/data_document.h"
+#include "data/data_file_click_handler.h"
 #include "data/data_session.h"
 #include "editor/editor_layer_widget.h"
 #include "history/view/media/history_view_document.h"
@@ -35,7 +36,11 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "window/themes/window_theme.h"
 #include "window/section_widget.h" // Window::ChatThemeValueFromPeer.
 #include "window/window_controller.h"
+#include "window/window_peer_menu.h"
 #include "window/window_session_controller.h"
+
+#include <algorithm>
+#include <array>
 
 #include "styles/style_chat.h"
 #include "styles/style_chat_helpers.h"
@@ -108,6 +113,8 @@ private:
 	void createView();
 	[[nodiscard]] bool goodItem() const;
 	void clear();
+	void refreshActions();
+	void relayoutActions(QRect inner);
 
 	const not_null<HistoryItem*> _item;
 	const std::unique_ptr<Ui::ChatStyle> _style;
@@ -122,6 +129,10 @@ private:
 	rpl::lifetime _elementLifetime;
 
 	QImage _lastFrameCache;
+
+	Ui::RoundButton *_save = nullptr;
+	Ui::RoundButton *_forward = nullptr;
+	Ui::RoundButton *_close = nullptr;
 
 	rpl::event_stream<> _closeRequests;
 
@@ -190,6 +201,7 @@ PreviewWrap::PreviewWrap(
 	) | rpl::on_next([=](not_null<HistoryItem*> item) {
 		if (item == _item) {
 			_element->itemDataChanged();
+			refreshActions();
 		}
 	}, lifetime());
 	session->data().itemRemoved(
@@ -200,25 +212,56 @@ PreviewWrap::PreviewWrap(
 	}, lifetime());
 
 	{
-		const auto close = Ui::CreateChild<Ui::RoundButton>(
+		_save = Ui::CreateChild<Ui::RoundButton>(
+			this,
+			tr::lng_mediaview_save_as(),
+			st::ttlMediaButton);
+		_forward = Ui::CreateChild<Ui::RoundButton>(
+			this,
+			tr::lng_mediaview_forward(),
+			st::ttlMediaButton);
+		_close = Ui::CreateChild<Ui::RoundButton>(
 			this,
 			item->out()
 				? tr::lng_close()
 				: tr::lng_ttl_voice_close_in(),
 			st::ttlMediaButton);
-		close->setFullRadius(true);
-		close->setClickedCallback(closeCallback);
+		_save->setFullRadius(true);
+		_forward->setFullRadius(true);
+		_close->setFullRadius(true);
+		_close->setClickedCallback(closeCallback);
+		_save->setClickedCallback([=] {
+			const auto media = _item->media();
+			const auto document = media ? media->document() : nullptr;
+			if (!document
+				|| document->forbidsFileSave()
+				|| !_item->allowsMediaDownloadControls()) {
+				return;
+			}
+			DocumentSaveClickHandler::SaveAndTrack(
+				_item->fullId(),
+				document,
+				DocumentSaveClickHandler::Mode::ToNewFile);
+		});
+		_forward->setClickedCallback([=] {
+			if (!_item->allowsForward()) {
+				return;
+			}
+			const auto &active = session->windows();
+			if (!active.empty()) {
+				Window::ShowForwardMessagesBox(
+					active.front(),
+					MessageIdsList(1, _item->fullId()));
+			}
+		});
 
 		rpl::combine(
 			sizeValue(),
 			_elementInner.value()
-		) | rpl::on_next([=](QSize size, QRect inner) {
-			close->moveToLeft(
-				inner.x() + (inner.width() - close->width()) / 2,
-				(size.height()
-					- close->height()
-					- st::ttlMediaButtonBottomSkip));
-		}, close->lifetime());
+		) | rpl::on_next([=](QSize, QRect inner) {
+			relayoutActions(inner);
+		}, _close->lifetime());
+		refreshActions();
 	}
 
 	QWidget::setAttribute(Qt::WA_OpaquePaintEvent, false);
@@ -310,6 +353,44 @@ void PreviewWrap::createView() {
 void PreviewWrap::clear() {
 	_elementLifetime.destroy();
 	_element = nullptr;
+}
+
+void PreviewWrap::refreshActions() {
+	const auto media = _item->media();
+	const auto document = media ? media->document() : nullptr;
+	_save->setVisible(document
+		&& !document->forbidsFileSave()
+		&& _item->allowsMediaDownloadControls());
+	_forward->setVisible(_item->allowsForward());
+	relayoutActions(_elementInner.current());
+}
+
+void PreviewWrap::relayoutActions(QRect inner) {
+	auto controls = std::array{ _save, _close, _forward };
+	auto visible = std::array<Ui::RoundButton*, 3>();
+	auto count = 0;
+	for (const auto control : controls) {
+		if (!control->isHidden()) {
+			visible[count++] = control;
+		}
+	}
+	const auto gap = st::ttlMediaButtonBottomSkip;
+	auto total = 0;
+	for (auto i = 0; i != count; ++i) {
+		total += visible[i]->width();
+	}
+	if (count > 1) {
+		total += gap * (count - 1);
+	}
+	auto left = inner.x() + (inner.width() - total) / 2;
+	left = std::clamp(left, 0, std::max(0, width() - total));
+	const auto top = height()
+		- _close->height()
+		- st::ttlMediaButtonBottomSkip;
+	for (auto i = 0; i != count; ++i) {
+		visible[i]->moveToLeft(left, top);
+		left += visible[i]->width() + gap;
+	}
 }
 
 PreviewWrap::~PreviewWrap() {

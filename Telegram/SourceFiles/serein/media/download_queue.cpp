@@ -50,7 +50,7 @@ public:
 			const auto item = _session->data().message(id);
 			const auto media = item ? item->media() : nullptr;
 			if (!media || (!media->document() && !media->photo())
-				|| item->forbidsSaving() || item->isTtlCoveredMedia()
+				|| item->forbidsSaving()
 				|| ranges::find(_queue, id) != _queue.end()) {
 				continue;
 			}
@@ -163,7 +163,7 @@ private:
 		while (!_queue.empty() && !_document && !_photo) {
 			const auto item = _session->data().message(_queue.front());
 			const auto media = item ? item->media() : nullptr;
-			if (!media || item->forbidsSaving() || item->isTtlCoveredMedia()) {
+			if (!media || item->forbidsSaving()) {
 				skip();
 				continue;
 			}
@@ -213,7 +213,7 @@ private:
 		const auto media = item ? item->media() : nullptr;
 		const auto document = _document ? _document->owner().get() : nullptr;
 		const auto photo = _photo ? _photo->owner().get() : nullptr;
-		if (!media || item->forbidsSaving() || item->isTtlCoveredMedia()
+		if (!media || item->forbidsSaving()
 			|| (document ? media->document() != document : media->photo() != photo)) {
 			cancelTransfer();
 			skip();

@@ -82,6 +82,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/toast/toast.h"
 #include "ui/emoji_config.h"
 #include "window/window_session_controller.h" // SessionController::uiShow.
+#include "serein/hooks/history.h"
 
 #include "styles/style_chat.h"
 #include "styles/style_dialogs.h"
@@ -1021,7 +1022,7 @@ crl::time MediaPhoto::ttlSeconds() const {
 }
 
 bool MediaPhoto::allowsForward() const {
-	return !ttlSeconds();
+	return !ttlSeconds() || Serein::Hooks::KeepExpiredMedia(parent());
 }
 
 bool MediaPhoto::updateInlineResultMedia(const MTPMessageMedia &media) {
@@ -1437,7 +1438,7 @@ crl::time MediaFile::ttlSeconds() const {
 }
 
 bool MediaFile::allowsForward() const {
-	return !ttlSeconds();
+	return !ttlSeconds() || Serein::Hooks::KeepExpiredMedia(parent());
 }
 
 bool MediaFile::updateInlineResultMedia(const MTPMessageMedia &media) {

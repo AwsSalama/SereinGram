@@ -69,6 +69,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/ui_utility.h"
 #include "serein/hooks/gen/compose.h"
 #include "serein/hooks/messages/forward.h"
+#include "serein/messages/forward/ayu_forward.h"
 #include "window/window_session_controller.h"
 
 #include "styles/style_boxes.h"
@@ -2151,6 +2152,36 @@ ShareBox::SubmitCallback ShareBox::DefaultForwardCallback(
 		const auto showRecentForwardsToSelf = result.size() == 1
 			&& result.front()->peer()->isSelf()
 			&& history->session().premium();
+		const auto dismiss = [=] {
+			if (show->valid()) {
+				show->hideLayer();
+			}
+		};
+		const auto ayuActions = [&] {
+			auto actions = std::vector<Api::SendAction>();
+			actions.reserve(result.size());
+			for (const auto thread : result) {
+				actions.push_back(Api::SendAction(thread, options));
+			}
+			return actions;
+		};
+		if (AyuForward::isFullAyuForwardNeeded(items.front())) {
+			AyuForward::forwardMessages(
+				&history->owner().session(),
+				ayuActions(),
+				Data::ResolvedForwardDraft(items, forwardOptions));
+
+			dismiss();
+			return;
+		} else if (AyuForward::isAyuForwardNeeded(items)) {
+			AyuForward::intelligentForward(
+				&history->owner().session(),
+				ayuActions(),
+				Data::ResolvedForwardDraft(items, forwardOptions));
+
+			dismiss();
+			return;
+		}
 		for (const auto &thread : result) {
 			const auto peer = thread->peer();
 			const auto threadHistory = thread->owningHistory();
@@ -2330,10 +2361,12 @@ ShareBox::SubmitCallback ShareBox::DefaultForwardCallback(
 		if (state->requests.empty()) {
 			if (show->valid()) {
 				show->hideLayer();
-				ShowForwardedMessageToast(
-					show,
-					&history->session(),
-					donePhraseArgs);
+				if (!state->failed) {
+					ShowForwardedMessageToast(
+						show,
+						&history->session(),
+						donePhraseArgs);
+				}
 			}
 		}
 	};

@@ -207,7 +207,7 @@
 "lng_serein_hide_profile_gifts" = "隱藏個人資料禮物";
 "lng_serein_hide_create_todo" = "隱藏建立待辦清單入口";
 "lng_serein_save_protected_content" = "允許儲存受保護內容";
-"lng_serein_save_protected_content_note" = "在限制儲存內容的聊天中也可以複製文字、儲存媒體和截圖。轉傳仍會被 Telegram 拒絕。";
+"lng_serein_save_protected_content_note" = "在限制儲存內容的聊天中也可以複製文字、儲存媒體、轉傳訊息和截圖。";
 "lng_serein_time_and_info" = "時間與資訊";
 "lng_serein_seconds_in_messages" = "時間顯示秒數";
 "lng_serein_show_forwarded_message_date" = "轉傳訊息顯示原始傳送時間";
@@ -1235,7 +1235,7 @@
 "lng_serein_hide_read_time_about" = "你的訊息選單中不再顯示每個人的已讀時間，表情回應的時間仍會顯示。";
 "lng_serein_hide_share_phone_prompt_about" = "對方把你加為聯絡人後，私人對話頂端不再顯示提示你分享手機號碼的橫幅。";
 "lng_serein_hide_create_todo_about" = "從對話頂端列選單中移除建立待辦清單的選項，附件選單中仍可傳送待辦清單。";
-"lng_serein_save_protected_content_about" = "在限制儲存內容的對話中也能複製文字、儲存媒體和截圖。轉傳和閱後即焚媒體仍受限制。";
+"lng_serein_save_protected_content_about" = "在限制儲存內容的對話中也能複製文字、儲存媒體、轉傳訊息和截圖。閱後即焚媒體需另行開啟對應設定。";
 "lng_serein_translation_context_summary" = "翻譯服務為語言模型時，翻譯訊息會一併傳送它之前最多 6 則訊息及其作者作為上下文。";
 "lng_serein_chat_translation_without_premium_about" = "所選翻譯服務須為外部服務或系統翻譯；翻譯列改用該服務，螢幕上的訊息會傳送給它。";
 "lng_serein_auto_translate_chats_summary" = "本帳號開啟其他語言的對話時立即翻譯。需要 Premium，或開啟「非 Premium 使用者也可翻譯整段對話」。";

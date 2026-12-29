@@ -3457,10 +3457,11 @@ bool HistoryItem::allowsReschedule() const {
 }
 
 bool HistoryItem::allowsForward() const {
+	const auto saveProtected = Serein::Hooks::Privacy::SaveProtectedContent();
 	return !isService()
 		&& (isRegular() || isEphemeral())
-		&& !forbidsForward()
-		&& history()->peer->allowsForwarding()
+		&& (!forbidsForward() || saveProtected)
+		&& (history()->peer->allowsForwarding() || saveProtected)
 		&& (!_media || _media->allowsForward());
 }
 
@@ -3537,7 +3538,9 @@ bool HistoryItem::forbidsForward() const {
 bool HistoryItem::forbidsSaving() const {
 	if (forbidsForward() && !Serein::Hooks::Privacy::SaveProtectedContent()) {
 		return true;
-	} else if (_media && _media->ttlSeconds()) {
+	} else if (_media
+		&& _media->ttlSeconds()
+		&& !Serein::Hooks::KeepExpiredMedia(this)) {
 		return true;
 	} else if (const auto invoice = _media ? _media->invoice() : nullptr) {
 		return HasExtendedMedia(*invoice);
@@ -3547,7 +3550,8 @@ bool HistoryItem::forbidsSaving() const {
 
 bool HistoryItem::allowsMediaDownloadControls() const {
 	return !forbidsSaving()
-		&& _history->peer->allowsForwarding()
+		&& (_history->peer->allowsForwarding()
+			|| Serein::Hooks::Privacy::SaveProtectedContent())
 		&& (!_media || _media->allowsForward());
 }
 

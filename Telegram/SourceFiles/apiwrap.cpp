@@ -91,6 +91,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "serein/hooks/gen/compose.h"
 #include "serein/hooks/messages/batches.h"
 #include "serein/hooks/compose/text.h"
+#include "serein/messages/forward/ayu_forward.h"
 #include "iv/editor/iv_editor_session.h"
 #include "iv/iv_rich_message_serializer.h"
 #include "lang/lang_keys.h"
@@ -4063,6 +4064,20 @@ FullMsgId ApiWrap::forwardMessages(
 		FnMut<void()> &&successCallback,
 		Fn<void(const MessageIdsList&)> sentCallback) {
 	Expects(!draft.items.empty());
+
+	if (AyuForward::isFullAyuForwardNeeded(draft.items.front())) {
+		AyuForward::forwardMessages(_session, { action }, draft);
+		if (sentCallback) {
+			sentCallback({});
+		}
+		return {};
+	} else if (AyuForward::isAyuForwardNeeded(draft.items)) {
+		AyuForward::intelligentForward(_session, { action }, draft);
+		if (sentCallback) {
+			sentCallback({});
+		}
+		return {};
+	}
 
 	if (Serein::Hooks::SplitForward(draft, successCallback, [&](auto &&part, auto &&done) {
 		forwardMessages(std::move(part), action, std::move(done));

@@ -36,7 +36,7 @@ constexpr auto kMaximumText = 32768;
 constexpr auto kActionIdProperty = "sereinMenuActionId";
 
 bool Available(HistoryItem *item) {
-	return item && item->allowsForward() && !item->isTtlCoveredMedia()
+	return item && item->allowsForward()
 		&& !item->isEphemeral() && !item->isMediaSensitive();
 }
 

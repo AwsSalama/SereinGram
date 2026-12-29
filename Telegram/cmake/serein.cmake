@@ -195,6 +195,10 @@ set(serein_sources
     serein/messages/user_messages_menu.cpp
     serein/messages/delete_own.cpp
     serein/messages/chinese_warmup.cpp
+    serein/messages/forward/ayu_forward.cpp
+    serein/messages/forward/ayu_forward_rich.cpp
+    serein/messages/forward/ayu_sync.cpp
+    serein/messages/forward/forward_helpers.cpp
     serein/tests/menu_scenario.cpp
     serein/filters/model.cpp
     serein/filters/hidden_messages.cpp

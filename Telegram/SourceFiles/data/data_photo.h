@@ -137,6 +137,9 @@ public:
 	[[nodiscard]] const ImageLocation &location(Data::PhotoSize size) const;
 	[[nodiscard]] std::optional<QSize> size(Data::PhotoSize size) const;
 	[[nodiscard]] int imageByteSize(Data::PhotoSize size) const;
+	[[nodiscard]] int32 getDC() const {
+		return _dc;
+	}
 
 	[[nodiscard]] bool hasVideo() const;
 	[[nodiscard]] bool hasVideoSmall() const;

@@ -211,7 +211,7 @@ Telegram/cmake/td_lang.cmake. Every key uses the lng_serein_ prefix.
 "lng_serein_hide_profile_gifts" = "Hide profile gifts";
 "lng_serein_hide_create_todo" = "Hide Create Checklist";
 "lng_serein_save_protected_content" = "Allow saving protected content";
-"lng_serein_save_protected_content_note" = "Lets you copy text, save media and take screenshots in chats that restrict saving. Forwarding stays blocked by Telegram.";
+"lng_serein_save_protected_content_note" = "Lets you copy text, save media, forward messages and take screenshots in chats that restrict saving.";
 "lng_serein_time_and_info" = "Time and info";
 "lng_serein_seconds_in_messages" = "Show seconds in message times";
 "lng_serein_show_forwarded_message_date" = "Show original time on forwarded messages";
@@ -1239,7 +1239,7 @@ Telegram/cmake/td_lang.cmake. Every key uses the lng_serein_ prefix.
 "lng_serein_hide_read_time_about" = "The menu of your messages stops showing when each person read them. Reaction times still show.";
 "lng_serein_hide_share_phone_prompt_about" = "Removes the bar in private chats that offers to share your phone number with someone who added you.";
 "lng_serein_hide_create_todo_about" = "Removes “Create Checklist” from the chat menu in the top bar. Checklists can still be sent from the attachment menu.";
-"lng_serein_save_protected_content_about" = "Copy text, save media and take screenshots in chats that restrict saving. Forwarding and self-destructing media stay blocked.";
+"lng_serein_save_protected_content_about" = "Copy text, save media, forward messages and take screenshots in chats that restrict saving. Self-destructing media needs its own setting.";
 "lng_serein_translation_context_summary" = "When a language model service translates a message, it also receives up to 6 earlier messages and their authors as context.";
 "lng_serein_chat_translation_without_premium_about" = "Needs an external or system translator selected; it then handles the translation bar and receives the visible messages.";
 "lng_serein_auto_translate_chats_summary" = "Chats in other languages are translated right away when opened on this account. Needs Premium or whole-chat translation without Premium.";

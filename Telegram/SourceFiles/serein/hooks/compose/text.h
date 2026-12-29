@@ -15,6 +15,8 @@ namespace Serein::Compose {
 [[nodiscard]] TextWithEntities PrepareText(
 	const TextWithEntities &text,
 	bool editing);
+[[nodiscard]] TextWithEntities PrepareForwardText(
+	const TextWithEntities &text);
 [[nodiscard]] QStringList QuickReplies();
 [[nodiscard]] bool SetQuickReplies(const QStringList &replies);
 void InstallQuickReplies(not_null<Ui::InputField*> field);

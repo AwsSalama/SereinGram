@@ -79,7 +79,7 @@ void PlayerBox(
 			state->image = thumbnail ? thumbnail->original() : QImage();
 			const auto item = controller->session().data().message(track.id.contextId());
 			state->canSave = !document->forbidsFileSave()
-				&& (!item || (!item->forbidsSaving() && !item->isTtlCoveredMedia()));
+				&& (!item || !item->forbidsSaving());
 		}
 		const auto available = state->canSave && !state->image.isNull();
 		cover->setDisabled(!available);
