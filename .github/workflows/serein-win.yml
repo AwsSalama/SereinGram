@@ -169,9 +169,9 @@ jobs:
         run: |
           STYLE="$TBUILD/$REPO_NAME/Telegram/SourceFiles/ui/chat/chat.style"
           grep -qF 'messageTextStyle: TextStyle(historyTextStyle) {' "$STYLE"
-          grep -qF 'font: font(21px);' "$STYLE"
-          grep -qF 'msgPadding: margins(19px, 15px, 19px, 15px);' "$STYLE"
-          echo "Verified chat.style: messageTextStyle font 21px, msgPadding 19/15px."
+          grep -qF 'font: font(18px);' "$STYLE"
+          grep -qF 'msgPadding: margins(16px, 12px, 16px, 12px);' "$STYLE"
+          echo "Verified chat.style: messageTextStyle font 18px, msgPadding 16/12px."
 
       - name: Apply the upstream dav1d MSVC fix.
         shell: bash

@@ -22,7 +22,7 @@ msgDateFont: font(13px);
 msgMinWidth: 160px;
 msgPhotoSize: 33px;
 msgPhotoSkip: 40px;
-msgPadding: margins(19px, 15px, 19px, 15px);
+msgPadding: margins(16px, 12px, 16px, 12px);
 msgTagBadgePadding: margins(5px, -1px, 5px, 0px);
 msgTagBadgeBoostSkip: 2px;
 
@@ -104,7 +104,7 @@ msgDateImgPadding: point(8px, 2px);
 
 messageQuoteStyle: historyQuoteStyle;
 messageTextStyle: TextStyle(historyTextStyle) {
-	font: font(21px);
+	font: font(18px);
 }
 historyPagePreview: QuoteStyle(messageQuoteStyle) {
 	padding: margins(10px, 5px, 7px, 7px);
