@@ -51,6 +51,7 @@ set(serein_sources
     serein/features/ghost/read_until_here.cpp
     serein/features/ghost/story_tip.cpp
     serein/features/ghost/read_receipts.cpp
+    serein/features/ghost/read_request.cpp
     serein/features/history/entities.cpp
     serein/features/history/menu.cpp
     serein/features/history/expiry.cpp

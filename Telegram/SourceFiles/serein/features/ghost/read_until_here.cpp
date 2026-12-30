@@ -1,6 +1,7 @@
 #include "serein/features/ghost/read_until_here.h"
 
 #include "serein/features/ghost/model/policy.h"
+#include "serein/features/ghost/read_request.h"
 #include "serein/hooks/ghost.h"
 #include "serein/hooks/menu/actions.h"
 #include "data/data_histories.h"
@@ -35,8 +36,17 @@ void InsertReadUntilHereAction(
 		tr::lng_serein_menu_read_until_here(tr::now),
 		crl::guard(controller, [=] {
 			if (const auto current = session->data().message(itemId)) {
-				const auto forced = Hooks::ForcedReadReceipt();
-				session->data().histories().readInboxTill(current);
+				if (!current->isRegular()) {
+					return;
+				}
+				const auto history = current->history();
+				if (Hooks::AllowReadReceiptIn(history)) {
+					const auto forced = Hooks::ForcedReadReceipt();
+					session->data().histories().readInboxTill(current);
+				} else {
+					session->data().histories().readInboxTill(current);
+					SendReadRequest(history, current->id);
+				}
 			}
 		}),
 		&st::menuIconMarkRead,

@@ -1,6 +1,7 @@
 #include "serein/hooks/ghost.h"
 
 #include "serein/features/ghost/model/policy.h"
+#include "serein/features/ghost/read_request.h"
 #include "apiwrap.h"
 #include "base/call_delayed.h"
 #include "data/data_histories.h"
@@ -24,8 +25,8 @@ void ReadAfterInteraction(
 	if (!Ghost::ReadOnInteract(policy, interaction)) {
 		return;
 	}
-	const auto forced = ForcedReadReceipt();
 	session->data().histories().readInbox(history);
+	Ghost::ReadInboxDirectly(history);
 }
 
 } // namespace
