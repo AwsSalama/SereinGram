@@ -32,10 +32,10 @@
     "Telegram/lib_ui"
   ],
   "budget": {
-    "all_files": 286,
-    "all_added_lines": 2259,
-    "source_files": 205,
-    "source_added_lines": 2047,
+    "all_files": 287,
+    "all_added_lines": 2263,
+    "source_files": 206,
+    "source_added_lines": 2051,
     "direct_include_files": 2,
     "upstream_headers": 138
   }

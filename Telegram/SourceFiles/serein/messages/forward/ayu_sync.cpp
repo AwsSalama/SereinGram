@@ -774,7 +774,7 @@ std::shared_ptr<const Iv::RichPage> loadFullRichPageSync(
 			latch->countDown();
 			return;
 		}
-		if (!page->part || item->isLocal() || item->isDeleted()) {
+		if (!page->part || item->isLocal()) {
 			*resolved = page;
 			latch->countDown();
 			return;
