@@ -7,6 +7,7 @@
 #include <optional>
 
 class History;
+class HistoryItem;
 struct MsgId;
 
 namespace Main {
@@ -25,6 +26,7 @@ namespace Serein::Hooks {
 [[nodiscard]] bool AllowTyping(gsl::not_null<Main::Session*> session);
 [[nodiscard]] bool AllowStoryView(gsl::not_null<Main::Session*> session);
 [[nodiscard]] bool AllowViewIncrement(gsl::not_null<Main::Session*> session);
+[[nodiscard]] bool IsBurned(gsl::not_null<const HistoryItem*> item);
 [[nodiscard]] QString GhostStatus(
 	gsl::not_null<Main::Session*> session,
 	const QString &status);

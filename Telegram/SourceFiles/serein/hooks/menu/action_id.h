@@ -43,6 +43,7 @@ enum class ActionId : int {
 	ForwardToSaved = 38,
 	DownloadQueue = 39,
 	ClearCache = 40,
+	Burn = 41,
 };
 
 } // namespace Serein::Menu

@@ -53,6 +53,10 @@ sereinHistoryEditedMark: IconEmoji {
 	icon: icon{{ "menu/edit-12x12", attentionButtonFg }};
 	padding: margins(0px, 3px, 2px, 0px);
 }
+sereinHistoryBurnedMark: IconEmoji {
+	icon: icon{{ "menu/auto_delete_plain", attentionButtonFg }};
+	padding: margins(0px, 3px, 2px, 0px);
+}
 
 sereinStoryPreviewSize: size(135px, 240px);
 sereinMediaMenuIconEdit: icon {{ "menu/edit", mediaviewMenuFg }};
@@ -114,6 +118,7 @@ compactThreeLineDialogRow: DialogRow(compactDialogRow) {
 
 menuIconRepeat: icon {{ "menu/repeat", menuIconColor }};
 menuIconSerein: icon {{ "menu/serein", menuIconColor }};
+sereinMenuIconBurn: icon {{ "menu/auto_delete_plain", menuIconColor }};
 
 sereinHomeCoverPadding: margins(16px, 20px, 16px, 16px);
 sereinHomeCoverLogo: 72px;

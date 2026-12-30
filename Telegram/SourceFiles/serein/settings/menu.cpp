@@ -87,6 +87,7 @@ const style::icon *Icon(Menu::ActionId id) {
 	case Menu::ActionId::DeletedMessages: return &st::menuIconRestore;
 	case Menu::ActionId::RestoredMedia: return &st::menuIconPhoto;
 	case Menu::ActionId::ReadUntilHere: return &st::menuIconMarkRead;
+	case Menu::ActionId::Burn: return &st::sereinMenuIconBurn;
 	case Menu::ActionId::HistoryExclusion: return &st::menuIconBlock;
 	case Menu::ActionId::CopyMarkdown: return &st::menuIconCopy;
 	case Menu::ActionId::ButtonData:

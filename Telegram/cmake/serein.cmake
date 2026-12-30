@@ -49,6 +49,7 @@ set(serein_sources
     serein/features/instant_view/hooks.cpp
     serein/features/instant_view/translation.cpp
     serein/features/ghost/read_until_here.cpp
+    serein/features/ghost/burn.cpp
     serein/features/ghost/story_tip.cpp
     serein/features/ghost/read_receipts.cpp
     serein/features/ghost/read_request.cpp

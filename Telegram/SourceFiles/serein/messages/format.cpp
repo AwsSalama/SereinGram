@@ -3,6 +3,7 @@
 #include "serein/core/options.h"
 #include "serein/features/history/deleted_marks.h"
 #include "serein/messages/options.h"
+#include "serein/hooks/ghost.h"
 #include "serein/hooks/messages/time_format.h"
 #include "serein/schema/gen/settings/history.h"
 #include "history/history.h"
@@ -136,6 +137,10 @@ void ApplyInfoOptions(Data &data, not_null<HistoryItem*> item) {
 		data.flags &= ~(Flag::Edited | Flag::EditedPrimary);
 		data.sereinMarks.append(
 			HighlightedMark(st::sereinHistoryEditedMark, EditedMark()));
+	}
+	if (Serein::Hooks::IsBurned(item)) {
+		data.sereinMarks.append(
+			HighlightedMark(st::sereinHistoryBurnedMark, QString()));
 	}
 }
 

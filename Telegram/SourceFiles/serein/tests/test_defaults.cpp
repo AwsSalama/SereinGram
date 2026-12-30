@@ -47,6 +47,7 @@ const auto kGatedMenuActions = std::map<Serein::Menu::ActionId, std::string_view
 	{ Serein::Menu::ActionId::RestoredMedia, "only in the history viewer, which needs recording" },
 	{ Serein::Menu::ActionId::HistoryExclusion, "needs history recording, off by default" },
 	{ Serein::Menu::ActionId::ReadUntilHere, "needs ghost read receipts, off by default" },
+	{ Serein::Menu::ActionId::Burn, "needs ghost read receipts and incoming self-destructing media" },
 	{ Serein::Menu::ActionId::QuickRatingFirst, "needs a quick rating, unset by default" },
 	{ Serein::Menu::ActionId::QuickRatingSecond, "needs a quick rating, unset by default" },
 };

@@ -1,5 +1,6 @@
 #include "serein/app/message_menu.h"
 
+#include "serein/features/ghost/burn.h"
 #include "serein/features/ghost/read_until_here.h"
 #include "serein/features/history/menu.h"
 #include "serein/features/inspector/menu.h"
@@ -72,6 +73,7 @@ void RegisterMessageMenu() {
 	AddItemAction(HistoryFeature::InsertEditHistoryAction);
 	AddItemAction(HistoryFeature::InsertDeletedMessagesAction);
 	AddItemAction(HistoryFeature::InsertRestoredMediaAction);
+	AddItemAction(Ghost::InsertBurnAction);
 	AddItemAction(Ghost::InsertReadUntilHereAction);
 	AddItemAction(HistoryFeature::InsertHistoryExclusionAction);
 	AddItemAction(Menu::InsertButtonDataAction);

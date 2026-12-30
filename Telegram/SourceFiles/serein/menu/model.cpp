@@ -36,6 +36,7 @@ Visibility DefaultVisibility(ActionId id) {
 		|| id == ActionId::DeletedMessages
 		|| id == ActionId::RestoredMedia
 		|| id == ActionId::ReadUntilHere
+		|| id == ActionId::Burn
 		|| id == ActionId::HistoryExclusion
 		|| id == ActionId::QuickRatingFirst
 		|| id == ActionId::QuickRatingSecond) {
